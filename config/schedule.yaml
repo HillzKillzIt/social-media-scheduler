@@ -1,0 +1,49 @@
+# Social Media Scheduler Configuration
+# =====================================
+# Define your posting schedule here.
+# Supported platforms: facebook, instagram, youtube, tiktok
+#
+# time format: "HH:MM" in 24-hour or "HH:MM AM/PM"
+# timezone: any pytz-compatible timezone string
+# repeat: daily | weekly | once
+# days_of_week: [mon, tue, wed, thu, fri, sat, sun]  (only for repeat: weekly)
+
+global:
+  timezone: "America/New_York"
+  content_folder: "./content"
+  log_level: "INFO"          # DEBUG | INFO | WARNING | ERROR
+  max_retries: 3
+  retry_delay_seconds: 30
+
+schedules:
+  - name: "Morning Post"
+    enabled: true
+    time: "09:00"
+    repeat: daily
+    platforms:
+      - facebook
+      - instagram
+      - youtube
+      - tiktok
+    content_strategy: sequential   # sequential | random
+    caption_override: null         # set to a string to override captions from file
+
+  - name: "Afternoon Boost"
+    enabled: false
+    time: "14:00"
+    repeat: weekly
+    days_of_week: [tue, thu]
+    platforms:
+      - facebook
+      - instagram
+    content_strategy: random
+
+  - name: "One-Time Drop"
+    enabled: false
+    time: "18:30"
+    repeat: once
+    date: "2026-04-20"
+    platforms:
+      - youtube
+      - tiktok
+    content_strategy: sequential

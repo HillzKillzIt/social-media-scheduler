@@ -1,0 +1,25 @@
+# Core
+requests>=2.31.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+pytz>=2024.1
+apscheduler>=3.10.4
+
+# Meta (Facebook + Instagram)
+# No dedicated SDK needed — uses requests directly
+
+# TikTok
+# No official Python SDK — uses requests directly
+
+# YouTube
+google-api-python-client>=2.130.0
+google-auth>=2.29.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+
+# Web UI (optional)
+gradio>=4.31.0
+
+# Development / testing
+pytest>=8.0.0
+pytest-mock>=3.14.0
